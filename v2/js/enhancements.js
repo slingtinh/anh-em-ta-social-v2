@@ -18,8 +18,7 @@ await Promise.all([
   load("./presence.js"),
   load("./company-pulse.js"),
   load("./shell-polish.js"),
-  load("./search.js"),
-  load("./pwa.js")
+  load("./search.js")
 ]);
 
 await load("./surfaces.js");

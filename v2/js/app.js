@@ -61,8 +61,10 @@ function clearLoginForm() {
   const form = $("#loginFormV2");
   if (!form) return;
   form.reset();
-  if (form.elements.email) form.elements.email.value = "";
-  if (form.elements.password) form.elements.password.value = "";
+  const emailInput = $("#loginEmailV2");
+  const passwordInput = $("#loginPasswordV2");
+  if (emailInput) emailInput.value = "";
+  if (passwordInput) passwordInput.value = "";
 }
 
 function renderCurrentUser() {
@@ -584,8 +586,10 @@ function bindStaticEvents() {
     event.preventDefault();
     const form = event.currentTarget;
     const button = form.querySelector("button[type=submit]");
-    const email = String(form.elements.email?.value || "").trim();
-    const password = String(form.elements.password?.value || "");
+    const emailInput = $("#loginEmailV2");
+    const passwordInput = $("#loginPasswordV2");
+    let email = String(emailInput?.value || "").trim();
+    let password = String(passwordInput?.value || "");
     clearLoginForm();
     button.disabled = true;
     try {
@@ -594,6 +598,8 @@ function bindStaticEvents() {
       reportInternalError("login", error);
       toast("Không thể đăng nhập. Kiểm tra thông tin và thử lại.", "error");
     } finally {
+      email = "";
+      password = "";
       clearLoginForm();
       button.disabled = false;
     }

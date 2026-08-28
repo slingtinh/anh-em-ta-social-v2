@@ -1,6 +1,6 @@
 const CACHE_PREFIX = "internal-social-v2-";
 const LEGACY_CACHE_PREFIXES = [CACHE_PREFIX, ["digi", "one-social-v2-"].join("")];
-const CACHE_NAME = `${CACHE_PREFIX}runtime-9`;
+const CACHE_NAME = `${CACHE_PREFIX}runtime-10`;
 const APP_SHELL = [
   "./manifest.webmanifest",
   "./icon.svg",
@@ -22,9 +22,10 @@ const JS_MODULES = [
   "router.js", "enhancements.js", "media.js", "store.js", "supabase.js", "ui.js",
   "config.js", "security-data.js"
 ].map((file) => `./js/${file}`);
+const VENDORED_RUNTIME = ["./vendor/supabase-2.112.4.js"];
 
 const STATIC_ASSET_PATHS = new Set(
-  [...APP_SHELL, ...JS_MODULES]
+  [...APP_SHELL, ...JS_MODULES, ...VENDORED_RUNTIME]
     .map((asset) => new URL(asset, self.registration.scope).pathname)
 );
 
@@ -42,11 +43,10 @@ function responseMayBeCached(response) {
 }
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
-      .then(() => self.skipWaiting())
-  );
+  // A security update must not be held hostage by one transient asset fetch.
+  // Activate immediately; allowlisted static assets are cached individually
+  // after successful runtime responses below.
+  event.waitUntil(self.skipWaiting());
 });
 
 self.addEventListener("activate", (event) => {
@@ -62,7 +62,12 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("message", (event) => {
-  if (event.data?.type === "SKIP_WAITING") self.skipWaiting();
+  if (event.data?.type === "SKIP_WAITING") event.waitUntil(self.skipWaiting());
+  if (event.data?.type === "GET_VERSION") {
+    const version = { type: "SOCIAL_V2_SW_VERSION", cacheName: CACHE_NAME };
+    if (event.ports?.[0]) event.ports[0].postMessage(version);
+    else event.source?.postMessage(version);
+  }
 });
 
 self.addEventListener("fetch", (event) => {
