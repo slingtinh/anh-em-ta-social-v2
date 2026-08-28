@@ -1,9 +1,7 @@
 const CACHE_PREFIX = "internal-social-v2-";
 const LEGACY_CACHE_PREFIXES = [CACHE_PREFIX, ["digi", "one-social-v2-"].join("")];
-const CACHE_NAME = `${CACHE_PREFIX}runtime-8`;
+const CACHE_NAME = `${CACHE_PREFIX}runtime-9`;
 const APP_SHELL = [
-  "./",
-  "./index.html",
   "./manifest.webmanifest",
   "./icon.svg",
   "./styles.css",
@@ -17,7 +15,7 @@ const APP_SHELL = [
 ];
 
 const JS_MODULES = [
-  "api.js", "app.js", "chat.js", "chat-shortcuts.js", "chat-reply.js",
+  "auth-guard.js", "api.js", "app.js", "chat.js", "chat-shortcuts.js", "chat-reply.js",
   "mention-notifications.js", "media-hub.js", "media-room.js", "media-sync.js",
   "karaoke-sync.js", "game-hub.js", "media-policy.js", "presence.js",
   "company-pulse.js", "shell-polish.js", "search.js", "pwa.js", "surfaces.js",
@@ -81,12 +79,10 @@ self.addEventListener("fetch", (event) => {
   // This worker is intentionally scoped to /v2/. Never cache or intercept V13.
   if (!url.pathname.includes("/v2/")) return;
 
+  // Navigation is network-only. In particular, never serve a cached login page
+  // or an older form implementation after an auth/security release.
   if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(request, { cache: "no-store" })
-        .then((response) => response)
-        .catch(() => caches.match("./index.html"))
-    );
+    event.respondWith(fetch(request, { cache: "no-store" }));
     return;
   }
 
