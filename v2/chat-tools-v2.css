@@ -1,0 +1,7 @@
+/* Social 2.0 — chat composer tool layout */
+.chat-compose-row-v2{grid-template-columns:40px 40px 40px minmax(0,1fr) auto}
+.chat-image-preview-v2{margin-left:0}
+@media(max-width:820px){
+  .chat-compose-row-v2{grid-template-columns:36px 36px 36px minmax(0,1fr) auto}
+  .chat-image-preview-v2{margin-left:0}
+}

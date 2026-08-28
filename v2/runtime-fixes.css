@@ -1,0 +1,20 @@
+/* Social 2.0 runtime guards */
+[hidden]{display:none!important}
+html,body{max-width:100%;overflow-x:hidden}
+button,input,textarea,select,a{min-width:0}
+:focus-visible{outline:2px solid var(--blue-2,#1a64ff);outline-offset:2px}
+.media-player-tools-v2>div{min-width:0}.media-player-tools-v2 button{white-space:nowrap}
+.utility-view-v2,.chat-view-v2,.media-view-v2{min-width:0}
+.chat-messages-v2,.feed-v2{overflow-wrap:anywhere}
+@media(max-width:820px){
+  .topbar-v2{padding-top:env(safe-area-inset-top,0px)}
+  .bottom-nav-v2{padding-bottom:env(safe-area-inset-bottom,0px)}
+  .media-player-card-v2{max-height:calc(100dvh - 16px)}
+  .media-player-tools-v2>div{width:100%}
+  .media-player-tools-v2>div button{flex:1 1 auto;min-height:40px}
+  .chat-compose-row-v2{padding-bottom:max(0px,env(safe-area-inset-bottom,0px))}
+  .utility-view-v2{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}

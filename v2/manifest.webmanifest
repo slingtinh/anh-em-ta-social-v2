@@ -1,0 +1,14 @@
+{
+  "name": "Social 2.0",
+  "short_name": "Social 2.0",
+  "description": "Không gian làm việc và kết nối nội bộ.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#0d2bbf",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
