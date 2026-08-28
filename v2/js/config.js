@@ -1,4 +1,4 @@
-export const APP_VERSION = "2.0.0-rc.1.4";
+export const APP_VERSION = "2.0.0-rc.1.5";
 
 // Browser configuration is public by definition. Deployments may inject a
 // window.__SOCIAL_V2_PUBLIC_CONFIG__ object before this module loads; the
